@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.1</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.2</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
 @property --wd{syntax:'<integer>';inherits:true;initial-value:0}
 @property --q4{syntax:'<integer>';inherits:true;initial-value:0}
 @property --int{syntax:'<integer>';inherits:true;initial-value:0}
@@ -851,6 +851,10 @@ mark.mk{color:inherit;background:linear-gradient(100deg,transparent 0 1%,rgba(21
 .pnt.w-on-any i{background:#8BC37A}.pnt.w-on-any i:after{left:15px}
 .pnf.w-on-any:before{background:#8BC37A;box-shadow:0 0 0 3px #8BC37A44}
 .ocf.w-on-oc{background:#1B1B1B;outline:2px solid #C4553A}
+
+/* v13.2: 계산기·필터 클릭 시 화면이 위로 튀는 문제 - 숨은 선택 버튼이 들어 있는 상자는 움직임(transform) 없이 서서히 나타나기만 */
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+body *:has(input.vh){animation-name:fadeOnly!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;will-change:auto!important;contain:none!important}
 </style><script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

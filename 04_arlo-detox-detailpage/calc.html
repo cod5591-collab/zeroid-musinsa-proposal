@@ -762,6 +762,10 @@ h2{font-size:28px;line-height:1.42;font-weight:800;margin:8px 0 12px}
 .lab15{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute);font-weight:700;margin:5px 2px 0}
 @supports (animation-timeline:view()){.bar15 span{animation:b15 linear both;animation-timeline:view();animation-range:entry calc(var(--i) * 2%) entry calc(30% + var(--i) * 3%)}}
 @keyframes b15{from{opacity:0;transform:scaleY(.3)}}
+
+/* v13.2: 계산기·필터 클릭 시 화면이 위로 튀는 문제 - 숨은 선택 버튼이 들어 있는 상자는 움직임(transform) 없이 서서히 나타나기만 */
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+body *:has(input.vh){animation-name:fadeOnly!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;will-change:auto!important;contain:none!important}
 </style><style>
 /* embed overrides: no fixed UI, no reveal delay */
 html,body{background:#fff!important}
