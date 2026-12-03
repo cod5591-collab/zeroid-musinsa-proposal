@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.2</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.3</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
 @property --wd{syntax:'<integer>';inherits:true;initial-value:0}
 @property --q4{syntax:'<integer>';inherits:true;initial-value:0}
 @property --int{syntax:'<integer>';inherits:true;initial-value:0}
@@ -855,6 +855,9 @@ mark.mk{color:inherit;background:linear-gradient(100deg,transparent 0 1%,rgba(21
 /* v13.2: 계산기·필터 클릭 시 화면이 위로 튀는 문제 - 숨은 선택 버튼이 들어 있는 상자는 움직임(transform) 없이 서서히 나타나기만 */
 @keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 body *:has(input.vh){animation-name:fadeOnly!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;will-change:auto!important;contain:none!important}
+
+/* v13.3: 다른 페이지에서 #섹션 으로 들어올 때 처음부터 천천히 내려가지 않고 바로 그 자리로 */
+html:has(:target){scroll-behavior:auto}
 </style><script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1190,4 +1193,18 @@ var sel=document.getElementById('wI');if(sel)sel.addEventListener('change',funct
 var v=document.querySelector('.loop.vid video');if(v)v.addEventListener('volumechange',function(){if(!v.muted)ev('video_unmute');});
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ev('view_'+x.target.id);io.unobserve(x.target);}});},{threshold:.3}):null;
 if(io)['voices','brand','flavors','trust','calc','feed','choose','faq'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();</script><script>/* v13.3: 변경 이유·원본 비교에 다녀와도 보던 곳으로 돌아오기 */
+(function(){var K='arloSpot',S=['top','voices','brand','flavors','ingredients','trust','calc','feed','choose','routine','faq'],d=document;
+function mode(){var m=['pn','oc'].filter(function(i){var e=d.getElementById(i);return e&&e.checked;})[0];return m||'vm0';}
+function secOf(el){while(el&&el!==d.body){if(el.id&&S.indexOf(el.id)>-1)return el.id;el=el.parentElement;}return '';}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/(why|compare)\.html/.test(h))return;
+try{var dt=[].map.call(d.querySelectorAll('details'),function(x){return x.open?1:0;});sessionStorage.setItem(K,JSON.stringify({y:scrollY,m:mode(),s:secOf(a),d:dt,w:innerWidth,t:Date.now()}));}catch(_){}} ,true);
+var st=null;try{st=JSON.parse(sessionStorage.getItem(K)||'null');}catch(_){}
+if(!st||Date.now()-st.t>3*3600e3||!/(why|compare)\.html/.test(d.referrer||''))return;
+var hash=(location.hash||'').slice(1),exact=true;
+function apply(){var r=d.getElementById(st.m);if(r&&!r.checked)r.checked=true;var ds=d.querySelectorAll('details');(st.d||[]).forEach(function(o,i){if(o&&ds[i])ds[i].open=true;});
+d.documentElement.style.scrollBehavior='auto';
+if(exact&&Math.abs(innerWidth-st.w)<40)scrollTo(0,st.y);else if(hash){var t=d.getElementById(hash);t&&t.scrollIntoView({block:'start'});}}
+apply();addEventListener('load',function(){apply();setTimeout(function(){apply();d.documentElement.style.scrollBehavior='';try{sessionStorage.removeItem(K);}catch(_){}},700);});
+['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){exact=false;hash='';},{once:true,passive:true});});
 })();</script></body></html>
