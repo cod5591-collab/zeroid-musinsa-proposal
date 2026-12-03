@@ -186,6 +186,77 @@ html.js .sl.on .golink{animation:nudge 3s 1.6s ease-in-out infinite}
 html.js .sl.on .fig img{filter:grayscale(.15) contrast(1.05);transition:filter 1.2s 1.8s}
 }
 @media print{*{transition:none!important}}
+
+/* ===== Motion v3: 모션 그래픽 레이어 ===== */
+.prog,.hud,.orbit,.echo{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+html.js .prog{display:block;position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0F9D58,#D7F25A);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+html.js .hud{display:flex;position:fixed;left:18px;bottom:18px;z-index:30;gap:10px;align-items:center;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#0D0D0D;background:#F3F2EEE6;border:1px solid #0D0D0D22;padding:8px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+html.js .hud b{font:800 13px/1 "Inter Tight",sans-serif;color:#0F9D58;min-width:3.2em}
+@media (max-width:900px){html.js .hud{display:none}}
+/* 커튼 와이프: 초록 → 검정 두 겹이 걷히며 장이 열림 */
+html.js .sl:after,html.js .sl .in:before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;transform-origin:100% 50%}
+html.js .sl:after{background:#0F9D58;transition:transform .85s .12s cubic-bezier(.77,0,.18,1)}
+html.js .sl .in:before{inset:-3.4cqw -3.6cqw;background:#0D0D0D;transition:transform .85s cubic-bezier(.77,0,.18,1)}
+html.js .sl.on:after,html.js .sl.on .in:before{transform:scaleX(0)}
+/* 세로 그리드 선이 위에서 그려짐 */
+html.js .sl{background-repeat:no-repeat;background-size:100% 0;transition:transform 1s var(--e),opacity .8s var(--e),box-shadow 1s var(--e),background-size 1.6s .5s var(--e)}
+html.js .sl.on{background-size:100% 100%}
+/* 커서 따라오는 초록 빛 */
+html.js .sl:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(28cqw circle at var(--mx,50%) var(--my,50%),#0F9D5822,transparent 70%)}
+html.js .sl:hover:before{opacity:1}
+/* 장 번호: 외곽선 잔상 두 겹 + 스크롤 시차 */
+html.js .dis:not(:has(.kin)){position:relative;z-index:0}
+html.js .echo{display:block;position:absolute;left:0;top:0;z-index:-1;color:transparent!important;-webkit-text-stroke:.1cqw #0F9D58;opacity:0;transform:none;transition:opacity 1s .7s,transform 1.4s .7s var(--e);pointer-events:none;white-space:nowrap}
+html.js .echo{transform:translate(-1.5cqw,-1.5cqw)}html.js .sl.on .echo{opacity:.6;transform:translate(.45cqw,.45cqw)}
+html.js .sl.on .echo+.echo{opacity:.28;transform:translate(.9cqw,.9cqw)}
+html.js .sl.on .dis:not(:has(.kin)){clip-path:inset(-30% -90% -30% -10%)}
+/* 흐름 선 + 지나가는 점 (정보 순서 · 측정 일정) */
+html.js .flow{position:relative}
+html.js .flow:before{content:"";position:absolute;left:0;top:-.13cqw;height:.26cqw;width:0;background:#0F9D58;transition:width 1.8s .7s var(--e);z-index:2}
+html.js .sl.on .flow:before{width:100%}
+html.js .flow:after{content:"";position:absolute;top:-.5cqw;left:0;width:.9cqw;height:.9cqw;border-radius:50%;background:#0F9D58;box-shadow:0 0 0 .45cqw #0F9D5833,0 0 1.4cqw #0F9D58;opacity:0;z-index:3}
+html.js .sl.on .flow:after{opacity:1;animation:travel 5.5s 2.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes travel{0%{left:0}45%,55%{left:calc(100% - .9cqw)}100%{left:0}}
+/* 톤 보드 색 막대가 차례로 솟음 */
+html.js .sw>*{transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s calc(.9s + var(--n,0)*.07s) cubic-bezier(.3,1.4,.5,1)}
+html.js .sl.on .sw>*{transform:none}
+/* 그래프 막대 위로 빛 지나감 */
+.bar i,.br3 i b{overflow:hidden}
+html.js .sl.on .bar i:after,html.js .sl.on .br3 i b:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff8c 50%,transparent 70%) no-repeat;background-size:60% 100%;animation:barSheen 3.2s 2.2s ease-in-out infinite}
+@keyframes barSheen{from{background-position:-150% 0}to{background-position:250% 0}}
+/* 릴스 프레임: 재생 진행 막대 + 천천히 줌 */
+html.js .reel{position:relative}
+html.js .reel:before,html.js .reel:after{content:"";position:absolute;left:6%;bottom:4%;height:.28cqw;border-radius:9px;z-index:2}
+html.js .reel:after{right:6%;background:#ffffff55}
+html.js .reel:before{width:0;background:#fff;z-index:3}
+html.js .sl.on .reel:before{animation:reelP 4.5s calc(1.6s + var(--k,0)*.35s) linear infinite}
+@keyframes reelP{to{width:88%}}
+html.js .sl.on .reel img{animation:kbz 8s calc(2.2s + var(--k,0)*.3s) ease-in-out infinite alternate}
+@keyframes kbz{from{transform:scale(1)}to{transform:scale(1.09)}}
+/* 표지 · 마지막 장: 회전 배지 + 7가지 블럭 궤도 */
+html.js .orbit{display:block;position:absolute;z-index:4;width:17cqw;aspect-ratio:1;opacity:0;transform:scale(.5) rotate(-60deg);transition:opacity .8s .6s,transform 1.4s .6s cubic-bezier(.2,1.2,.3,1)}
+html.js .sl.on .orbit{opacity:1;transform:none}
+html.js .orbit .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+html.js .orbit text{font:500 9.6px "JetBrains Mono",monospace;letter-spacing:2.4px;fill:#0D0D0D}
+html.js .orbit .track{position:absolute;inset:0;animation:spin 36s linear infinite reverse}
+html.js .orbit .sat{position:absolute;left:50%;top:50%;width:3cqw;height:3cqw;margin:-1.5cqw;border-radius:50%;overflow:hidden;box-shadow:0 .4cqw .9cqw -.3cqw #0006;transform:rotate(var(--a)) translate(5.3cqw) rotate(calc(var(--a)*-1))}
+html.js .orbit .sat img{width:100%;height:100%;object-fit:cover;animation:spin 36s linear infinite}
+html.js .orbit .core{position:absolute;left:50%;top:50%;width:4.4cqw;height:4.4cqw;margin:-2.2cqw;border-radius:50%;background:#0F9D58;color:#fff;display:grid;place-items:center;font:800 1.9cqw/1 "Inter Tight",sans-serif;box-shadow:0 0 0 .5cqw #0F9D5833;animation:corePulse 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes corePulse{50%{box-shadow:0 0 0 1.1cqw #0F9D5800}}
+/* 마지막 장 Thank you 글자 물결 */
+html.js .sl.on .kin.wave>span{animation:kin .9s calc(var(--i)*.045s + .1s) cubic-bezier(.2,.9,.2,1) both,wv 3.6s calc(2s + var(--i)*.09s) ease-in-out infinite}
+@keyframes wv{0%,70%,100%{transform:none}35%{transform:translateY(-.9cqw)}}
+/* 표지 블럭 둥실 */
+html.js .sl.on .orb.fl{animation:bob2 3.4s calc(var(--i,0)*.25s + 1.2s) ease-in-out infinite}
+@keyframes bob2{50%{translate:0 -.5cqw}}
+/* 그림 기울이기 · 버튼 끌림 (마우스) */
+html.js figure.rv>div{transition:clip-path 1.2s calc(.55s + var(--k,0)*.1s) var(--e),transform .35s ease-out,box-shadow .35s}
+html.js figure.rv>div.tilt{box-shadow:0 1.4cqw 2.4cqw -1.4cqw #0007}
+html.js .golink,html.js a.url3{transition:translate .25s ease-out,background .2s}
+}
+@media print{.prog,.hud,.orbit,.echo{display:none!important}}
 </style></head><body><div class="deck"><section class="sl"><div class="in"><div class="meta"><span>(00) Index</span><span>Yun Chaeeun</span><span><b>●</b> Content Marketer</span><span>2026.12</span></div>
 <div class="g12" style="flex:1;margin-top:1.4cqw">
 <div style="grid-column:1/8;display:flex;flex-direction:column"><p class="mono" style="color:#0D0D0D99">Feature — Arlo Kitchen</p><p style="font-size:1.9cqw;font-weight:800;line-height:1.3;margin-top:.5cqw;letter-spacing:-.03em">디톡스베지 7종 세트<br>상세페이지 리뉴얼 · 릴스 기획</p><p class="mono" style="margin-top:.6cqw">2026.12 · 분석 · 기획 · 카피 · 디자인 · 영상</p>
@@ -250,4 +321,41 @@ ns.forEach(function(t){var tx=t.nodeValue;if(!/\d/.test(tx)||/[A-Za-z\/]/.test(t
 function f(now){if(!t0)t0=now;var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);t.nodeValue=tx.replace(RX,function(m){var dec=(m.split('.')[1]||'').length,v=parseFloat(m.replace(/,/g,''))*e,s=v.toFixed(dec);if(m.indexOf(',')>-1)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return s;});if(p<1)requestAnimationFrame(f);else t.nodeValue=tx;}
 requestAnimationFrame(f);});});}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);if(!rm)setTimeout(function(){cu(e.target);},450);}});},{threshold:.3});
-[].forEach.call(d.querySelectorAll('.sl'),function(s){io.observe(s);});})();</script></body></html>
+[].forEach.call(d.querySelectorAll('.sl'),function(s){io.observe(s);});})();</script><script>/* Motion v3 */
+(function(){var d=document,h=d.documentElement;if(!h.classList.contains('js'))return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+var LBL=null;var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches,S=[].slice.call(d.querySelectorAll('.sl')),N=S.length;
+function q(s,r){return [].slice.call((r||d).querySelectorAll(s));}
+function metaTxt(s){var m=s.querySelector('.meta span');return m?m.textContent.trim():'';}
+LBL=S.map(function(s){return metaTxt(s).replace(/^\(\w+\)\s*/,'');});var pg=d.createElement('div');pg.className='prog';d.body.appendChild(pg);
+var hud=d.createElement('div');hud.className='hud';hud.innerHTML='<b>01 / '+(N<10?'0':'')+N+'</b><span></span>';d.body.appendChild(hud);
+q('.dis').forEach(function(x){if(x.querySelector('.kin'))return;var t=x.textContent.trim();for(var i=0;i<2;i++){var e=d.createElement('span');e.className='echo';e.setAttribute('aria-hidden','true');e.textContent=t;x.appendChild(e);}});
+S.forEach(function(s){var mt=metaTxt(s);
+ q('.big',s).forEach(function(b){if(/^0[1-8]$/.test(b.textContent.trim())&&b.parentElement&&b.parentElement.parentElement){var c=b.parentElement.parentElement;if(c.children.length>=6)c.classList.add('flow');}});
+ q('.big',s).forEach(function(b){if(/^W1/.test(b.textContent.trim())){var c=b.parentElement.parentElement;c.classList.add('flow');}});
+ q('p',s).forEach(function(p){if(/톤 보드 · 컬러/.test(p.textContent)&&p.nextElementSibling){p.nextElementSibling.classList.add('sw');[].forEach.call(p.nextElementSibling.children,function(c,i){c.style.setProperty('--n',i);});}});
+ if(/Reels/i.test(mt))q('figure.rv>div',s).forEach(function(r){r.classList.add('reel');});
+ if(fine){s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');});}
+});
+var orbs=q('.sl')[0]?q('.orb img',S[0]).map(function(i){return i.getAttribute('src');}):[];
+function orbit(s,id,pos){if(!s||!orbs.length)return;var o=d.createElement('div');o.className='orbit';o.setAttribute('aria-hidden','true');o.style.cssText=pos;
+ var sats='';orbs.slice(0,7).forEach(function(src,i){sats+='<span class="sat" style="--a:'+(i*360/7)+'deg"><img src="'+src+'" alt=""></span>';});
+ o.innerHTML='<svg class="ring" viewBox="0 0 200 200"><defs><path id="'+id+'" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#'+id+'">CONTENT MARKETER · YUN CHAEEUN · ARLO KITCHEN · 2026 · </textPath></text></svg><div class="track">'+sats+'</div><span class="core">↓</span>';
+ s.appendChild(o);}
+orbit(S[0],'orbA','right:8cqw;top:17cqw');
+orbit(S[N-1],'orbB','right:9cqw;top:21.5cqw');
+if(S[N-1]){var core=S[N-1].querySelector('.orbit .core');if(core)core.textContent='↗';var k=S[N-1].querySelector('.kin');if(k){k.classList.add('wave');[].forEach.call(k.children,function(c,i){c.style.setProperty('--i',i);});}}
+q('.orb',S[0]).concat(S[N-1]?q('.orb',S[N-1]):[]).forEach(function(o,i){o.classList.add('fl');o.style.setProperty('--i',i%7);});
+var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%';
+function scr(el){var tx=el.textContent;if(/[가-힣]/.test(tx)||el.querySelector('.tag'))return;var t0=0,D=750;function f(now){if(!t0)t0=now;var p=(now-t0)/D;if(p>=1){el.textContent=tx;return;}var n=Math.floor(tx.length*p),o=tx.slice(0,n);for(var i=n;i<tx.length;i++)o+=tx[i]===' '?' ':CH[Math.floor(Math.random()*CH.length)];el.textContent=o;requestAnimationFrame(f);}requestAnimationFrame(f);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);setTimeout(function(){q('.meta>span',e.target).forEach(function(m){if(!m.children.length||m.children[0].tagName==='B')scr(m);});},250);}});},{threshold:.3});
+S.forEach(function(s){io.observe(s);});
+if(fine){q('figure.rv>div').forEach(function(f){f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.classList.add('tilt');f.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) scale(1.03)';});f.addEventListener('pointerleave',function(){f.classList.remove('tilt');f.style.transform='';});});
+ q('.golink,a.url3').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18)+'px '+((e.clientY-r.top-r.height/2)*.3)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+var dis=q('.dis').filter(function(x){return !x.querySelector('.kin');}),tick=false;
+function frame(){tick=false;var sh=h.scrollHeight-innerHeight;pg.style.transform='scaleX('+(sh>0?scrollY/sh:0)+')';
+ var best=0,bd=1e9;S.forEach(function(s,i){var r=s.getBoundingClientRect(),c=Math.abs(r.top+r.height/2-innerHeight/2);if(c<bd){bd=c;best=i;}});
+ var lab=LBL[best];hud.firstChild.textContent=(best<9?'0':'')+(best+1)+' / '+(N<10?'0':'')+N;hud.lastChild.textContent=lab;
+ dis.forEach(function(x){var r=x.closest('.sl').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;x.style.translate='0 '+(p*r.width*.03).toFixed(1)+'px';});}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});addEventListener('resize',frame);frame();
+})();</script></body></html>
