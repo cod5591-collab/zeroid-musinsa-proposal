@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.5</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>디톡스 버라이어티 7종 세트 | Arlo kitchen. 상세페이지 시안 v13.6</title><style>@property --wi{syntax:'<integer>';inherits:true;initial-value:5}
 @property --wd{syntax:'<integer>';inherits:true;initial-value:0}
 @property --q4{syntax:'<integer>';inherits:true;initial-value:0}
 @property --int{syntax:'<integer>';inherits:true;initial-value:0}
@@ -500,7 +500,7 @@ h2{font-size:28px;line-height:1.42;font-weight:800;margin:8px 0 12px}
  @keyframes kickIn{from{letter-spacing:.4em;opacity:0}to{letter-spacing:0;opacity:1}}
  .photo.full{animation:unclip linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
  @keyframes unclip{from{clip-path:inset(10% 9% 10% 9% round 36px)}to{clip-path:inset(0 0 0 0 round 0)}}
- .orbit{animation:heroPar linear both;animation-timeline:scroll(root);animation-range:0 700px}
+ .orbit{animation:heroPar linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
  @keyframes heroPar{to{transform:translateY(-70px) scale(1.08);opacity:.35}}
  .fcar,.car{perspective:1100px}
  .fcard,.vq{animation:flow linear both;animation-timeline:view(inline);animation-range:cover 0% cover 100%}
@@ -885,8 +885,17 @@ html:has(:target){scroll-behavior:auto}
 .pn1.ison{background:#1B1B1B;color:#fff}
 
 /* v13.5: 맨 위 로고·기획 노트 스위치가 대표님 안내에 가려지던 문제 → 안내 아래 제자리에 */
-.wrap:is(:has(#oc:checked),:has(#ob:checked))>.top{margin-bottom:0!important;background:#F4F1EB}
-.wrap>.top{position:relative;top:0;margin-bottom:-58px}
+.wrap:is(:has(#oc:checked),:has(#ob:checked))>.top{height:auto!important;padding:0 20px 14px!important;background:#F4F1EB}
+.wrap>.top{position:relative;top:0;height:0;margin-bottom:0;padding-top:0;padding-bottom:0;align-items:flex-start;overflow:visible}.wrap>.top>*{margin-top:14px}.pnt{white-space:nowrap}@media (max-width:400px){.wrap>.top{padding-left:14px;padding-right:14px}.top img{width:84px}.pnt{font-size:12px;gap:5px}}
+
+/* v13.6: 맛 여러 개 선택 표시를 바로 옆 버튼 규칙으로도 (브라우저 호환) */
+.fsel #cf-green:checked+label{background:#5A9E4B;border-color:#5A9E4B;color:#fff}.fsel #cf-green:checked+label i{background:#fff}
+.fsel #cf-purple:checked+label{background:#8A55AE;border-color:#8A55AE;color:#fff}.fsel #cf-purple:checked+label i{background:#fff}
+.fsel #cf-yellow:checked+label{background:#D99A12;border-color:#D99A12;color:#fff}.fsel #cf-yellow:checked+label i{background:#fff}
+.fsel #cf-white:checked+label{background:#AE8C55;border-color:#AE8C55;color:#fff}.fsel #cf-white:checked+label i{background:#fff}
+.fsel #cf-red:checked+label{background:#D9465F;border-color:#D9465F;color:#fff}.fsel #cf-red:checked+label i{background:#fff}
+.fsel #cf-blue:checked+label{background:#3F7FE0;border-color:#3F7FE0;color:#fff}.fsel #cf-blue:checked+label i{background:#fff}
+.fsel #cf-jeju:checked+label{background:#E9772E;border-color:#E9772E;color:#fff}.fsel #cf-jeju:checked+label i{background:#fff}
 </style><script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1164,7 +1173,7 @@ html:has(:target){scroll-behavior:auto}
 </section>
 
 </div>
-<div class="pair"><aside class="ogc"><div class="oh"><span>원본</span>원본 #26~#27 · FAQ 이미지</div><p class="ow"><b>원본 문제</b>상품 Q&A가 0개이고, FAQ가 이미지라 검색·복사가 안 됐습니다.</p><div class="os"><figure><img src="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/orig/o26.jpg" width="640" height="3200" loading="lazy" alt="원본 상세 #26"><span>#26</span></figure><figure><img src="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/orig/o27.jpg" width="640" height="653" loading="lazy" alt="원본 상세 #27"><span>#27</span></figure></div></aside><section id="faq" class="faq"><i class="nt" id="n-faq"></i><aside class="pn"><b class="pnh">PLAN NOTE · 09 FAQ</b><ul><li><em>원본</em>상품 Q&A 0개</li><li><em>시안</em>생길 법한 질문(붉은 변, 색·무게 차이, 눅눅함)을 ‘이건 정상’ 묶음으로 먼저 안내</li><li><em>측정</em>카카오톡 급여량·변색 문의 수(적용 전후)</li><li><em>근거</em>CS로 올 질문을 상세에서 먼저 해결합니다.</li><li class="pnl"><a href="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/compare.html#b10">원본과 나란히 ↗</a><a href="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/why.html#c12">왜 바꿨나 ↗</a></li></ul></aside>
+<div class="pair"><aside class="ogc"><div class="oh"><span>원본</span>원본 #26~#27 · FAQ 이미지</div><p class="ow"><b>원본 문제</b>상품 Q&A가 0개이고, FAQ가 이미지라 검색·복사가 안 됐습니다.</p><div class="os"><figure><img src="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/orig/o26.jpg" width="640" height="3200" loading="lazy" alt="원본 상세 #26"><span>#26</span></figure><figure><img src="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/orig/o27.jpg" width="640" height="653" loading="lazy" alt="원본 상세 #27"><span>#27</span></figure></div></aside><section id="faq" class="faq"><i class="nt" id="n-faq"></i><aside class="pn"><b class="pnh">PLAN NOTE · 09 FAQ</b><ul><li><em>원본</em>상품 Q&A 0개</li><li><em>시안</em>생길 법한 질문(붉은 변, 색·무게 차이, 눅눅함)을 ‘이건 정상’ 묶음으로 먼저 안내</li><li><em>측정</em>카카오톡 급여량·변 색깔 문의 수(적용 전후)</li><li><em>근거</em>CS로 올 질문을 상세에서 먼저 해결합니다.</li><li class="pnl"><a href="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/compare.html#b10">원본과 나란히 ↗</a><a href="https://cod5591-collab.github.io/zeroid-musinsa-proposal/04_arlo-detox-detailpage/why.html#c12">왜 바꿨나 ↗</a></li></ul></aside>
  <span class="kick rv">FAQ</span><h2 class="sf rv">자주 묻는 질문</h2>
  <p class="g">먹이기</p>
  <details><summary>여러 맛을 섞어 먹여도 되나요?</summary><div class="a">네, 원료나 기호성에 따라 섞어 주셔도 괜찮아요. 계산기에서 맛을 여러 개 고르면 섞어 줄 때의 양이 나와요.</div></details>
